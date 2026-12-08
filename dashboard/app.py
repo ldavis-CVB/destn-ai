@@ -1118,9 +1118,9 @@ elif page == "citations":
             _ps = json.loads(_ps_path.read_text()).get("sources", {}) if _ps_path.exists() else {}
         except Exception:
             _ps = {}
-        # Claude is optional (off unless a key is added); Perplexity and ChatGPT are expected
+        # ChatGPT and Claude are optional (off unless a key is added); Perplexity is expected
         for _src, _name, _key, _required in [("perplexity", "Perplexity", "PERPLEXITY_API_KEY", True),
-                                             ("chatgpt", "ChatGPT", "OPENAI_API_KEY", True),
+                                             ("chatgpt", "ChatGPT", "OPENAI_API_KEY", False),
                                              ("claude", "Claude", "ANTHROPIC_API_KEY", False)]:
             _st = _ps.get(_src, {})
             if not _os.getenv(_key):
