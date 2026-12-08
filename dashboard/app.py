@@ -1105,8 +1105,9 @@ elif page == "citations":
             st.markdown(
                 f'<div style="background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; '
                 f'padding:10px 16px; font-size:0.82rem; color:#92400e; margin-bottom:8px;">'
-                f'⏳ <b>Probe bot is collecting data…</b> &nbsp; '
-                f'First run takes 5–8 minutes. Hit ↻ Refresh above to check progress.'
+                f'⏳ <b>No probe results yet today.</b> &nbsp; '
+                f'A run takes about 15 minutes after 7 a.m. ET on weekdays. '
+                f'If this stays empty, check for a red warning below.'
                 f'</div>',
                 unsafe_allow_html=True,
             )
@@ -1117,8 +1118,9 @@ elif page == "citations":
             _ps = json.loads(_ps_path.read_text()).get("sources", {}) if _ps_path.exists() else {}
         except Exception:
             _ps = {}
-        # Claude is optional (off unless a key is added); ChatGPT is expected
-        for _src, _name, _key, _required in [("chatgpt", "ChatGPT", "OPENAI_API_KEY", True),
+        # Claude is optional (off unless a key is added); Perplexity and ChatGPT are expected
+        for _src, _name, _key, _required in [("perplexity", "Perplexity", "PERPLEXITY_API_KEY", True),
+                                             ("chatgpt", "ChatGPT", "OPENAI_API_KEY", True),
                                              ("claude", "Claude", "ANTHROPIC_API_KEY", False)]:
             _st = _ps.get(_src, {})
             if not _os.getenv(_key):

@@ -174,7 +174,11 @@ def query_perplexity(query: str, retries: int = 3) -> dict:
                 print(f"  [RATE LIMIT] waiting {wait}s before retry {attempt+1}/{retries}…")
                 time.sleep(wait)
                 continue
-            resp.raise_for_status()
+            if 400 <= resp.status_code < 500:
+                # Keep the API's message (e.g. out of credits, bad key) — raise_for_status drops it
+                return {"success": False, "content": "", "citations": [],
+                        "error": f"HTTP {resp.status_code}: {resp.text[:400]}"}
+            resp.raise_for_status()  # 5xx: retried below
             data = resp.json()
             content   = data["choices"][0]["message"]["content"]
             citations = data.get("citations", [])
