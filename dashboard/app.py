@@ -859,7 +859,7 @@ with date_col:
     range_mode = st.selectbox(
         "range",
         ["Last 7 days", "Last 14 days", "Last 30 days", "Last 60 days", "Last 90 days", "Custom"],
-        index=2,
+        index=4,
         label_visibility="collapsed",
         key="range_mode",
     )
@@ -868,7 +868,7 @@ with date_col:
     if range_mode == "Custom":
         date_range = st.date_input(
             "Custom dates",
-            value=(today - timedelta(days=30), today),
+            value=(today - timedelta(days=90), today),
             label_visibility="collapsed",
             key="custom_dates",
         )
@@ -877,7 +877,7 @@ with date_col:
         elif isinstance(date_range, (list, tuple)) and len(date_range) == 1:
             start_d, end_d = date_range[0], today
         else:
-            start_d, end_d = today - timedelta(days=30), today
+            start_d, end_d = today - timedelta(days=90), today
     else:
         n = int(range_mode.split()[1])   # "Last 30 days" -> 30
         start_d = today - timedelta(days=n)
